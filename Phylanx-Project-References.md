@@ -30,3 +30,7 @@ Baseline HPC References
 * [DAG cost-modeling part 7](https://www.youtube.com/watch?v=ExGidJJGsRk)
 * [DAG cost-modeling part 8](https://www.youtube.com/watch?v=xvZFFkYtR-8)
 * [Master Theorem](https://en.wikipedia.org/wiki/Master_theorem)
+* [Submodularity lecture #1](https://www.youtube.com/watch?v=T63qeytUCAk)
+* [Submodularity lecture #2, part 1](https://www.youtube.com/watch?v=6ThMzlHdKsI)
+* [Submodularity lecture #2, part 2](https://www.youtube.com/watch?v=P5REi-2XSaU)
+* [Submodularity lecture #2, part 3](https://www.youtube.com/watch?v=zZm2dmXTo8Y)
