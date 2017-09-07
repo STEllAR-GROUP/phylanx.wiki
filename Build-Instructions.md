@@ -1,5 +1,5 @@
 # Linux
-## prerequisites:
+## Prerequisites:
 * python-devel
 * pytest
 * pybind >= 2.2
@@ -28,7 +28,7 @@ cmake   -DCMAKE_BUILD_TYPE=Build_Type  \
 ````
 make
 ````
-4. To complete the build and install Phylanx:
+4. To complete the build and install Phylanx
 ````
 make install
 ````
