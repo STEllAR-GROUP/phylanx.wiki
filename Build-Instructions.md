@@ -1,9 +1,9 @@
 # Linux
 ## Prerequisites:
 * python-devel
-* pytest
-* pybind >= 2.2
-* eigen3
+* pytest  [https://docs.pytest.org/en/latest/getting-started.html](https://docs.pytest.org/en/latest/getting-started.html)
+* pybind >= 2.2  [https://github.com/pybind/pybind11](https://github.com/pybind/pybind11)
+* eigen3: [http://eigen.tuxfamily.org/index.php?title=Main_Page](http://eigen.tuxfamily.org/index.php?title=Main_Page)
 
 ## Build and Install
 0. Clone the Phylanx git repository
