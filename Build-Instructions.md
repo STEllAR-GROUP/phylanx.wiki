@@ -24,6 +24,10 @@ cmake   -DCMAKE_BUILD_TYPE=Build_Type  \
         -Dpybind11_DIR={path_to_pybind11}/share/cmake/pybind11/ \\
         {path_to_phylanx_source} 
 ````
+If you have your own eigen3 installation specify it's location by:
+````
+-DEigen3_DIR={path_to_eigen3}/share/eigen3/cmake/
+````
 3. Invoke GNU make
 ````
 make
