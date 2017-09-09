@@ -1,6 +1,11 @@
 # Linux
 ## Prerequisites:
-* python-devel
+* C++ 11 compatible compiler
+* cmake [https://cmake.org/](https://cmake.org/)
+* boost [http://www.boost.org/](http://www.boost.org/)
+* HPX [https://github.com/STEllAR-GROUP/hpx](https://github.com/STEllAR-GROUP/hpx)
+* python 3 [https://www.python.org/](https://www.python.org/)
+* python3-devel
 * pytest  [https://docs.pytest.org/en/latest/getting-started.html](https://docs.pytest.org/en/latest/getting-started.html)
 * pybind >= 2.2  [https://github.com/pybind/pybind11](https://github.com/pybind/pybind11)
 * eigen3: [http://eigen.tuxfamily.org/index.php?title=Main_Page](http://eigen.tuxfamily.org/index.php?title=Main_Page)
