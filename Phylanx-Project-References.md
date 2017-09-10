@@ -2,8 +2,10 @@ Welcome to the phylanx wiki!
 
 Technology references
 
+* [DAGuE](http://icl.cs.utk.edu/dague/overview/)
 * [Dask](https://dask.pydata.org/en/latest/)
 * [Blaze](http://blaze.pydata.org/)
+* [RaftLib](http://www.raftlib.io/)
 * [SymPy](http://docs.sympy.org/latest/index.html)
 * [Theano Software site](http://www.deeplearning.net/software/theano/#)
 * [Theano Arxiv](https://arxiv.org/abs/1605.02688)
@@ -13,13 +15,35 @@ Technology references
 * [TensorBoard](https://www.tensorflow.org/get_started/graph_viz)
 * [Spartan](https://www.usenix.org/conference/atc15/technical-session/presentation/huang-chien-chin)
 
+Algorithm Implementation References
+
+* [JAMA](http://math.nist.gov/javanumerics/jama/)
+* [OpenBLAS](http://www.openblas.net/)
+* [ARPACK](http://www.caam.rice.edu/software/ARPACK/)
+* [Spectra](https://github.com/yixuan/spectra)
+* [Infer.NET](http://infernet.azurewebsites.net/)
+* [numl](http://numl.net/)
+* [gensim](https://radimrehurek.com/gensim/)
+* [GRMM](http://mallet.cs.umass.edu/grmm/index.php)
+* [MALLET](http://mallet.cs.umass.edu/index.php)
+* [scikit learn](http://scikit-learn.org/stable/)
+
 Machine Learning/Statistical Computing/Linear Algebra References
 
 * [Coursera Machine Learning](https://www.youtube.com/playlist?list=PLZ9qNFMHZ-A4rycgrgOYma6zxF4BZGGPW)
-* [Coursera Probabilistic Graphical Modeling](https://www.coursera.org/learn/probabilistic-graphical-models)
+* [Coursera Probabilistic Graphical Modeling](https://www.youtube.com/watch?v=WPSQfOkb1M8&list=PL50E6E80E8525B59C)
 * [CalTech Machine Learning Classes](http://work.caltech.edu/library/)
 * [Coursera Coding the Matrix Site - Linear Algebra refresher](http://codingthematrix.com/)
 * [Coursera Coding the Matrix Class - Linear Algebra refresher](https://www.class-central.com/mooc/505/coursera-coding-the-matrix-linear-algebra-through-computer-science-applications)
+
+Storage Related Technologies
+
+* [LSM Tree paper](https://www.cs.umb.edu/~poneil/lsmtree.pdf)
+* [LSM Tree explanation](http://www.benstopford.com/2015/02/14/log-structured-merge-trees/)
+* [Fractal Tree](https://en.wikipedia.org/wiki/Fractal_tree_index)
+* [Fractal Tree part 2](http://highscalability.com/blog/2014/8/6/tokutek-white-paper-a-comparison-of-log-structured-merge-lsm.html)
+* [Fenwick Tree](https://en.wikipedia.org/wiki/Fenwick_tree)
+* [LSM-trie](https://www.usenix.org/conference/atc15/technical-session/presentation/wu)
 
 Baseline HPC References
 
@@ -38,3 +62,7 @@ Baseline HPC References
 * [Submodularity lecture #2, part 1](https://www.youtube.com/watch?v=6ThMzlHdKsI)
 * [Submodularity lecture #2, part 2](https://www.youtube.com/watch?v=P5REi-2XSaU)
 * [Submodularity lecture #2, part 3](https://www.youtube.com/watch?v=zZm2dmXTo8Y)
+
+Multi-disciplinary Teams
+
+* [Valve Employee Handbook](http://www.valvesoftware.com/company/Valve_Handbook_LowRes.pdf) - worth the time. interesting ideas.
