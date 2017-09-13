@@ -33,6 +33,17 @@ If you have your own eigen3 installation specify it's location by:
 ````
 -DEigen3_DIR={path_to_eigen3}/share/eigen3/cmake/
 ````
+
+If running on Rostam you can use available toolchain, first load necessary modules:
+````
+module load gcc/7.2.0 cmake/3.9.0
+````
+Then use available eigen3 and pybind11:
+````
+-DEigen3_DIR=/opt/mn/eigen/3.3.4/share/eigen3/cmake/
+-Dpybind11_DIR=/opt/mn/pybind11/2.2.0/share/cmake/pybind11/ 
+````
+
 3. Invoke GNU make
 ````
 make
