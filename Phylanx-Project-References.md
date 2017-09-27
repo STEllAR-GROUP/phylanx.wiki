@@ -1,6 +1,6 @@
 Welcome to the phylanx wiki!
 
-Technology references
+## Technology references
 
 * [DAGuE](http://icl.cs.utk.edu/dague/overview/)
 * [Dask](https://dask.pydata.org/en/latest/)
@@ -15,7 +15,7 @@ Technology references
 * [TensorBoard](https://www.tensorflow.org/get_started/graph_viz)
 * [Spartan](https://www.usenix.org/conference/atc15/technical-session/presentation/huang-chien-chin)
 
-Algorithm Implementation References
+## Algorithm Implementation References
 
 * [JAMA](http://math.nist.gov/javanumerics/jama/)
 * [OpenBLAS](http://www.openblas.net/)
@@ -28,7 +28,7 @@ Algorithm Implementation References
 * [MALLET](http://mallet.cs.umass.edu/index.php)
 * [scikit learn](http://scikit-learn.org/stable/)
 
-Machine Learning/Statistical Computing/Linear Algebra References
+## Machine Learning/Statistical Computing/Linear Algebra References
 
 * [Coursera Machine Learning](https://www.youtube.com/playlist?list=PLZ9qNFMHZ-A4rycgrgOYma6zxF4BZGGPW)
 * [Coursera Probabilistic Graphical Modeling](https://www.youtube.com/watch?v=WPSQfOkb1M8&list=PL50E6E80E8525B59C)
@@ -36,7 +36,7 @@ Machine Learning/Statistical Computing/Linear Algebra References
 * [Coursera Coding the Matrix Site - Linear Algebra refresher](http://codingthematrix.com/)
 * [Coursera Coding the Matrix Class - Linear Algebra refresher](https://www.class-central.com/mooc/505/coursera-coding-the-matrix-linear-algebra-through-computer-science-applications)
 
-Storage Related Technologies
+## Storage Related Technologies
 
 * [LSM Tree paper](https://www.cs.umb.edu/~poneil/lsmtree.pdf)
 * [LSM Tree explanation](http://www.benstopford.com/2015/02/14/log-structured-merge-trees/)
@@ -45,7 +45,7 @@ Storage Related Technologies
 * [Fenwick Tree](https://en.wikipedia.org/wiki/Fenwick_tree)
 * [LSM-trie](https://www.usenix.org/conference/atc15/technical-session/presentation/wu)
 
-Baseline HPC References
+## Baseline HPC References
 
 * [GA Tech Introduction to HPC - Lesson 3 - DAGs](https://www.udacity.com/course/high-performance-computing--ud281)
 * [Brent's Theorem](http://maths-people.anu.edu.au/~brent/pub/pub022.html)
@@ -63,6 +63,17 @@ Baseline HPC References
 * [Submodularity lecture #2, part 2](https://www.youtube.com/watch?v=P5REi-2XSaU)
 * [Submodularity lecture #2, part 3](https://www.youtube.com/watch?v=zZm2dmXTo8Y)
 
-Multi-disciplinary Teams
+##  Multi-disciplinary Teams
 
 * [Valve Employee Handbook](http://www.valvesoftware.com/company/Valve_Handbook_LowRes.pdf) - worth the time. interesting ideas.
+
+## Performance Optimizations
+* Affine Transformations
+  - [Paper 1](https://goo.gl/jWmrLk)
+  - [Paper 2](https://goo.gl/Y4LTcW) and the [thesis](https://goo.gl/guCiBd)
+  - [Paper 3](https://goo.gl/CRsoey)
+  - [Paper 4](https://goo.gl/yQKd35)- Distributed memory.
+* Communication-Avoiding algorithms
+  - [Course at Berkeley](https://goo.gl/weaUCU)
+  - [Paper](https://goo.gl/M4qsVi)
+  - [Slides](https://goo.gl/31aBLT)
