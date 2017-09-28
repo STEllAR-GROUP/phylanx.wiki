@@ -1,4 +1,5 @@
 # Alternating Least Square (ALS)
 * [Intro](https://goo.gl/PXh4o8)
+* [Note](https://goo.gl/Ev5fpg)
 * [Paper](http://yifanhu.net/PUB/cf.pdf)
 * [Implementation example](https://goo.gl/UN3o8u)
