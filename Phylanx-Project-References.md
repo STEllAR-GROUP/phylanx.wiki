@@ -77,3 +77,8 @@ Welcome to the phylanx wiki!
   - [Course at Berkeley](https://goo.gl/weaUCU)
   - [Paper](https://goo.gl/M4qsVi)
   - [Slides](https://goo.gl/31aBLT)
+* Space filling curves
+  - [Space filling Curve Introduction](https://blogs.scientificamerican.com/roots-of-unity/a-few-of-my-favorite-spaces-space-filling-curves/)
+  - ["Hardware-Oriented Implementation of Cache Oblivious Matrix Operations Based on Space-Filling Curves
+"](https://link.springer.com/chapter/10.1007/978-3-540-68111-3_66)
+  - ["Cache oblivious dense and sparse matrix multiplication based on Peano curves"](https://pdfs.semanticscholar.org/0ca3/471cced2f302d24d820f54e09b12ddba7eb5.pdf)
