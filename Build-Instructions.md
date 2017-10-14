@@ -50,6 +50,7 @@ cd build
 ### 2. Invoke CMake from your build directory
 ````
 cmake   -DCMAKE_BUILD_TYPE=Build_Type  \
+        -DCMAKE_INSTALL_PREFIX={path_to_phylanx_install_directory} \
         -DHPX_DIR:PATH={path_to_hpx}/lib/cmake/HPX \
         -Dpybind11_DIR={path_to_pybind11}/share/cmake/pybind11/ \\
         {path_to_phylanx_source} 
