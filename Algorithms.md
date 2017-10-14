@@ -1,18 +1,18 @@
 This page has an enumerated list of algorithms that directed the system's implementation. This page will also feature reference materials that were reviewed.
 
-Logistic Regression
+## Logistic Regression
 
 * [Scikit Learn](http://http://scikit-learn.org/stable/)
 
-Alternating Least Squares
+## Alternating Least Squares
 
 * [Scikit Learn](http://http://scikit-learn.org/stable/)
 
-Linear Regression
+## Linear Regression
 
 * [Scikit Learn](http://http://scikit-learn.org/stable/)
 
-Conditional Random Fields
+## Conditional Random Fields
 * [Book Reference](http://pgm.stanford.edu/)
 * [Matlab implementation 1](https://www.cs.ubc.ca/~murphyk/Software/CRF/crf.html)
 * [Matlab implementation 2](http://users.cecs.anu.edu.au/~jdomke/JGMT/)
