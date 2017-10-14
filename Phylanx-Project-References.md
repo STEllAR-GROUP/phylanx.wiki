@@ -17,6 +17,7 @@ Welcome to the phylanx wiki!
 
 ## Algorithm Implementation References
 
+* [Algorithms](https://github.com/STEllAR-GROUP/phylanx/wiki/Algorithms)
 * [JAMA](http://math.nist.gov/javanumerics/jama/)
 * [OpenBLAS](http://www.openblas.net/)
 * [ARPACK](http://www.caam.rice.edu/software/ARPACK/)
