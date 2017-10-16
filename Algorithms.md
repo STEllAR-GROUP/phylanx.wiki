@@ -2,15 +2,15 @@ This page has an enumerated list of algorithms that directed the system's implem
 
 ## Logistic Regression
 
-* [Scikit Learn](http://http://scikit-learn.org/stable/)
+* [Scikit Learn](http://scikit-learn.org/stable/)
 
 ## Alternating Least Squares
 
-* [Scikit Learn](http://http://scikit-learn.org/stable/)
+* [Scikit Learn](http://scikit-learn.org/stable/)
 
 ## Linear Regression
 
-* [Scikit Learn](http://http://scikit-learn.org/stable/)
+* [Scikit Learn](http://scikit-learn.org/stable/)
 
 ## Conditional Random Fields
 * [Book Reference](http://pgm.stanford.edu/)
