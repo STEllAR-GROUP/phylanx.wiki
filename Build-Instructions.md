@@ -9,6 +9,7 @@
 * pytest https://docs.pytest.org/en/latest/getting-started.html
 * pybind 2.2+ https://github.com/pybind/pybind11
 * Eigen 3.x: http://eigen.tuxfamily.org/index.php?title=Main_Page
+* Blaze: https://bitbucket.org/blaze-lib/blaze
 
 ## Build and Install Dependencies
 ### Essentials
@@ -35,6 +36,15 @@ git clone https://github.com/pybind/pybind11.git pybind11-src
 cd pybind11-src
 mkdir build && cd build
 cmake -Dpybind11_TEST=OFF -DCMAKE_INSTALL_PREFIX=${path_to_pybind11}
+make install
+```
+### Blaze
+```sh
+wget https://bitbucket.org/blaze-lib/blaze/downloads/blaze-3.2.tar.gz
+tar xvf blaze-3.2.tar.gz
+cd blaze-3.2/
+mkdir build && cd build
+cmake -DCMAKE_INSTALL_PREFIX=${path_to_pybind11} ..
 make install
 ```
 
