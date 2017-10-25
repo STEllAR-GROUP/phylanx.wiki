@@ -1,4 +1,4 @@
-# Linux
+# Linux, macOS
 ## Prerequisites:
 * C++ 14-compatible compiler
 * CMake https://cmake.org/
@@ -8,25 +8,30 @@
 * python3-devel
 * pytest https://docs.pytest.org/en/latest/getting-started.html
 * pybind 2.2+ https://github.com/pybind/pybind11
-* Eigen 3.x: http://eigen.tuxfamily.org/index.php?title=Main_Page
 * Blaze: https://bitbucket.org/blaze-lib/blaze
 
 ## Build and Install Dependencies
+
 ### Essentials
 
 ```sh
 sudo apt-get -y install wget python3 python3-dev python3-pip
 pip3 install pytest
 ```
-### Eigen
+
+### HPX
+Instructions for building HPX is available in [HPX documentation](https://stellar-group.github.io/hpx/docs/html/hpx/manual/build_system/building_hpx/build_recipes.html#hpx.manual.build_system.building_hpx.build_recipes.unix_installation)
+
+### Blaze
 
 ```sh
-wget http://bitbucket.org/eigen/eigen/get/3.3.4.tar.bz2
-mkdir eigen-src && tar xf 3.3.4.tar.bz2 -C eigen-src --strip-components 1
-cd eigen-src
-mkdir build && cd build
-cmake -DCMAKE_INSTALL_PREFIX=${path_to_eigen3}
-make install
+mkdir blaze
+cd blaze
+wget https://bitbucket.org/blaze-lib/blaze/downloads/blaze-3.2.tar.gz
+tar xf blaze-3.2.tar.gz --strip-components=2
+# Or use master
+git clone https://bitbucket.org/blaze-lib/blaze.git blaze
+cd blaze-3.2
 ```
 
 ### pybind11
@@ -38,21 +43,12 @@ mkdir build && cd build
 cmake -Dpybind11_TEST=OFF -DCMAKE_INSTALL_PREFIX=${path_to_pybind11}
 make install
 ```
-### Blaze
-```sh
-wget https://bitbucket.org/blaze-lib/blaze/downloads/blaze-3.2.tar.gz
-tar xvf blaze-3.2.tar.gz
-cd blaze-3.2/
-mkdir build && cd build
-cmake -DCMAKE_INSTALL_PREFIX=${path_to_pybind11} ..
-make install
-```
 
 ## Build and Install Phylanx
 ### 0. Clone the Phylanx git repository
 
 ```sh
-git clone git://github.com/STEllAR-GROUP/phylanx.git
+git clone https://github.com/STEllAR-GROUP/phylanx.git
 ```
 ### 1. Create a build directory
 
@@ -68,30 +64,23 @@ cd build
 cmake -DCMAKE_BUILD_TYPE=${build_type}                            \
       -DCMAKE_INSTALL_PREFIX=${path_to_phylanx_install_directory} \
       -DHPX_DIR:PATH=${path_to_hpx}/lib/cmake/HPX                 \
+      -Dblaze_INCLUDE_DIR=${path_to_blaze}                        \
       -Dpybind11_DIR=${path_to_pybind11}/share/cmake/pybind11/    \
       ${path_to_phylanx_source} 
 ```
 
-#### Note1:
-If you have your own eigen3 installation specify it's location by:
-
-```
--DEigen3_DIR=${path_to_eigen3}/share/eigen3/cmake/
-```
-
-#### Note2:
-If running on Rostam you can use available toolchain, first load necessary modules:
-
-```sh
-module load gcc/7.2.0 cmake/3.9.0
-```
-
-Then use available eigen3 and pybind11:
-
-```
--DEigen3_DIR=/opt/mn/eigen/3.3.4/share/eigen3/cmake/
--Dpybind11_DIR=/opt/mn/pybind11/2.2.0/share/cmake/pybind11/ 
-```
+> #### Note:
+> If running on Rostam first load the following modules:
+>
+> ```sh
+> module load gcc/7.2.0 cmake/3.9.0
+> ```
+> 
+> The path to Pybind11 is:
+> 
+> ```
+> -Dpybind11_DIR=/opt/mn/pybind11/2.2.0/share/cmake/pybind11/ 
+> ```
 
 ### 3. Invoke GNU make
 
@@ -110,3 +99,21 @@ make install
 ```sh
 make tests
 ```
+
+# Windows
+
+1. Install Vcpkg
+2. Install the prerequisites via [vcpkg](https://github.com/Microsoft/vcpkg)
+```
+boost:x64-windows
+hwloc:x64-windows
+pybind11:x64-windows
+blaze:x64-windows
+```
+3. Build HPX according to instructions from [HPX documentation](https://stellar-group.github.io/hpx/docs/html/hpx/manual/build_system/building_hpx/build_recipes.html#hpx.manual.build_system.building_hpx.build_recipes.windows_installation)
+4. Build Phylanx
+    * Set `CMAKE_TOOLCHAIN_FILE` to the location of the Vcpkg CMake script
+        * e.g. If Vcpkg was set up in `C:/local/vcpkg` then the script file may be located in `C:/local/vcpkg/scripts/buildsystems/vcpkg.cmake`
+    * Set `HPX_DIR` to the location of your HPX build
+        * e.g. If you built HPX in `C:/local/hpx-debug` the path would be `C:/local/hpx-debug/lib/cmake/HPX`
+    * Provide the same `CMAKE_BUILD_TYPE` you used for building HPX
