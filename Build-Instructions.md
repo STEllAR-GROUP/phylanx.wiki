@@ -25,13 +25,16 @@ Instructions for building HPX is available in [HPX documentation](https://stella
 ### Blaze
 
 ```sh
-mkdir blaze
-cd blaze
 wget https://bitbucket.org/blaze-lib/blaze/downloads/blaze-3.2.tar.gz
 tar xf blaze-3.2.tar.gz --strip-components=2
+cd blaze-3.2
 # Or use master
 git clone https://bitbucket.org/blaze-lib/blaze.git blaze
-cd blaze-3.2
+cd blaze
+# then
+mkdir build && cd build
+cmake -DCMAKE_INSTALL_PREFIX=${path_to_blaze} ..
+make install
 ```
 
 ### pybind11
@@ -40,7 +43,7 @@ cd blaze-3.2
 git clone https://github.com/pybind/pybind11.git pybind11-src
 cd pybind11-src
 mkdir build && cd build
-cmake -Dpybind11_TEST=OFF -DCMAKE_INSTALL_PREFIX=${path_to_pybind11}
+cmake -Dpybind11_TEST=OFF -DCMAKE_INSTALL_PREFIX=${path_to_pybind11} ..
 make install
 ```
 
