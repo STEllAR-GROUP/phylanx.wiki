@@ -25,16 +25,12 @@ Instructions for building HPX is available in [HPX documentation](https://stella
 ### Blaze
 
 ```sh
-wget https://bitbucket.org/blaze-lib/blaze/downloads/blaze-3.2.tar.gz
-tar xf blaze-3.2.tar.gz --strip-components=2
-cd blaze-3.2
-# Or use master
-git clone https://bitbucket.org/blaze-lib/blaze.git blaze
+mkdir blaze
 cd blaze
-# then
-mkdir build && cd build
-cmake -DCMAKE_INSTALL_PREFIX=${path_to_blaze} ..
-make install
+wget https://bitbucket.org/blaze-lib/blaze/get/HEAD.tar.gz
+tar xf blaze-3.2.tar.gz --strip-components=1
+cmake -DBLAZE_SMP_THREADS=HPX -DHPX_DIR=${path_to_hpx}/lib/cmake/HPX .
+make
 ```
 
 ### pybind11
@@ -67,7 +63,7 @@ cd build
 cmake -DCMAKE_BUILD_TYPE=${build_type}                            \
       -DCMAKE_INSTALL_PREFIX=${path_to_phylanx_install_directory} \
       -DHPX_DIR:PATH=${path_to_hpx}/lib/cmake/HPX                 \
-      -Dblaze_INCLUDE_DIR=${path_to_blaze}                        \
+      -Dblaze_DIR=${path_to_blaze-config.cmake}                   \
       -Dpybind11_DIR=${path_to_pybind11}/share/cmake/pybind11/    \
       ${path_to_phylanx_source} 
 ```
@@ -108,10 +104,10 @@ make tests
 1. Install Vcpkg
 2. Install the prerequisites via [vcpkg](https://github.com/Microsoft/vcpkg)
 ```
-boost:x64-windows
-hwloc:x64-windows
-pybind11:x64-windows
-blaze:x64-windows
+vcpkg install boost:x64-windows
+vcpkg install hwloc:x64-windows
+vcpkg install pybind11:x64-windows
+vcpkg install blaze:x64-windows --head
 ```
 3. Build HPX according to instructions from [HPX documentation](https://stellar-group.github.io/hpx/docs/html/hpx/manual/build_system/building_hpx/build_recipes.html#hpx.manual.build_system.building_hpx.build_recipes.windows_installation)
 4. Build Phylanx
