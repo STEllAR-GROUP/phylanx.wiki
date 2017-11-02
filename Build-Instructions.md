@@ -9,13 +9,16 @@
 * pytest https://docs.pytest.org/en/latest/getting-started.html
 * pybind 2.2+ https://github.com/pybind/pybind11
 * Blaze: https://bitbucket.org/blaze-lib/blaze
+* A BLAS and LAPACK library: CLAPACK/OpenBLAS, Intel MKL, ATLAS, etc
 
 ## Build and Install Dependencies
 
 ### Essentials
 
+With apt-get package manager:
+
 ```sh
-sudo apt-get -y install wget python3 python3-dev python3-pip
+sudo apt-get -y install wget python3 python3-dev python3-pip libblas-dev liblapack-dev
 pip3 install pytest
 ```
 
@@ -28,7 +31,7 @@ Instructions for building HPX is available in [HPX documentation](https://stella
 mkdir blaze
 cd blaze
 wget https://bitbucket.org/blaze-lib/blaze/get/HEAD.tar.gz
-tar xf blaze-3.2.tar.gz --strip-components=1
+tar xf HEAD.tar.gz --strip-components=1
 cmake -DBLAZE_SMP_THREADS=HPX -DHPX_DIR=${path_to_hpx}/lib/cmake/HPX .
 make
 ```
@@ -44,12 +47,13 @@ make install
 ```
 
 ## Build and Install Phylanx
-### 0. Clone the Phylanx git repository
+### 1. Obtain the Phylanx source code
 
 ```sh
-git clone https://github.com/STEllAR-GROUP/phylanx.git
+git clone https://github.com/STEllAR-GROUP/phylanx.git # To clone the entire repository
+wget https://github.com/STEllAR-GROUP/phylanx/archive/master.zip # To download current master
 ```
-### 1. Create a build directory
+### 2. Create a build directory
 
 ```sh
 cd phylanx
@@ -57,7 +61,7 @@ mkdir build
 cd build
 ```
 
-### 2. Invoke CMake from your build directory
+### 3. Invoke CMake from your build directory
 
 ```sh
 cmake -DCMAKE_BUILD_TYPE=${build_type}                            \
@@ -81,15 +85,10 @@ cmake -DCMAKE_BUILD_TYPE=${build_type}                            \
 > -Dpybind11_DIR=/opt/mn/pybind11/2.2.0/share/cmake/pybind11/ 
 > ```
 
-### 3. Invoke GNU make
+### 4. Build & Install Phylanx
 
 ```sh
 make
-```
-
-### 4. To complete the build and install Phylanx
-
-```sh
 make install
 ```
 
@@ -101,14 +100,20 @@ make tests
 
 # Windows
 
-1. Install Vcpkg
-2. Install the prerequisites via [vcpkg](https://github.com/Microsoft/vcpkg)
+1. Install [Vcpkg](https://github.com/Microsoft/vcpkg)
+2. Install the prerequisites via Vcpkg
+
+e.g.
 ```
 vcpkg install boost:x64-windows
 vcpkg install hwloc:x64-windows
 vcpkg install pybind11:x64-windows
 vcpkg install blaze:x64-windows --head
+vcpkg install clapack:x64-windows
 ```
+
+> Note: If you want to use a different BLAS library instead of OpenBLAS please consult CMake documentation https://github.com/Kitware/CMake/blob/master/Modules/FindBLAS.cmake and elsewhere
+
 3. Build HPX according to instructions from [HPX documentation](https://stellar-group.github.io/hpx/docs/html/hpx/manual/build_system/building_hpx/build_recipes.html#hpx.manual.build_system.building_hpx.build_recipes.windows_installation)
 4. Build Phylanx
     * Set `CMAKE_TOOLCHAIN_FILE` to the location of the Vcpkg CMake script
