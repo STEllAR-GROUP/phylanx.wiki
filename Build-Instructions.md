@@ -1,8 +1,7 @@
-# Linux, macOS
-## Prerequisites:
+# Prerequisites:
 * C++ 14-compatible compiler
-* CMake https://cmake.org/
-* Boost http://www.boost.org/
+* CMake (2.8.10 or newer) https://cmake.org/
+* Boost (1.57.0 or newer) http://www.boost.org/
 * HPX https://github.com/STEllAR-GROUP/hpx
 * Python 3 https://www.python.org/
 * python3-devel
@@ -13,12 +12,12 @@
 
 ## Build and Install Dependencies
 
-### Essentials
+### Linux Packages
 
 With apt-get package manager:
 
 ```sh
-sudo apt-get -y install wget python3 python3-dev python3-pip libblas-dev liblapack-dev
+sudo apt-get install wget python3 python3-dev python3-pip libblas-dev liblapack-dev
 pip3 install pytest
 ```
 
@@ -28,12 +27,11 @@ Instructions for building HPX is available in [HPX documentation](https://stella
 ### Blaze
 
 ```sh
-mkdir blaze
+git clone --depth 1  https://bitbucket.org/blaze-lib/blaze.git
 cd blaze
-wget https://bitbucket.org/blaze-lib/blaze/get/HEAD.tar.gz
-tar xf HEAD.tar.gz --strip-components=1
-cmake -DBLAZE_SMP_THREADS=HPX -DHPX_DIR=${path_to_hpx}/lib/cmake/HPX .
-make
+mkdir build && cd build
+cmake -DBLAZE_SMP_THREADS=C++11 -DCMAKE_INSTALL_PREFIX=${path_to_install_directory} ..
+make install
 ```
 
 ### pybind11
