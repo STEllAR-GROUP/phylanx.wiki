@@ -45,7 +45,7 @@ make install
 git clone --depth 1 https://bitbucket.org/blaze-lib/blaze.git
 cd blaze
 mkdir build && cd build
-cmake -DCMAKE_BUILD_TYPE={Release,Debug} -DCMAKE_INSTALL_PREFIX=/blaze/install/path -DBLAZE_SMP_THREADS=HPX ..
+cmake -DCMAKE_BUILD_TYPE={Release,Debug} -DCMAKE_INSTALL_PREFIX=/blaze/install/path -DBLAZE_SMP_THREADS=HPX -DHPX_DIR=/path/to/hpx ..
 make install
 ```
 
