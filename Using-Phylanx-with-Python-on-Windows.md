@@ -13,6 +13,7 @@ sys.path += [
 ```
 
 * Add them to `PYTHONPATH` variable in the application environment
+
 e.g.
 Inside Command Prompt you can do:
 ```
