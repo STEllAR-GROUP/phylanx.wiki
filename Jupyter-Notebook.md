@@ -1,0 +1,1 @@
+To run on Jupyter Notebooks, it is necessary to compile with the system malloc instead of tcmalloc. In addition, the output of cout needs to be redirected so that it appears in the notebook instead of on the console. In addition, a prototype "magic" has been developed to convert all code in a single cell to Python.
