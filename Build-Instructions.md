@@ -1,99 +1,71 @@
-# Prerequisites:
-* C++ 14-compatible compiler
-* CMake (2.8.10 or newer) https://cmake.org/
-* Boost (1.57.0 or newer) http://www.boost.org/
-* HPX https://github.com/STEllAR-GROUP/hpx
-* Python 3 https://www.python.org/
-* python3-devel
-* pytest https://docs.pytest.org/en/latest/getting-started.html
-* pybind 2.2+ https://github.com/pybind/pybind11
-* Blaze: https://bitbucket.org/blaze-lib/blaze
-* A BLAS and LAPACK library: CLAPACK/OpenBLAS, Intel MKL, ATLAS, etc
+# Prerequisites
+* C++ Compiler (C++ 14-compatible)
+  * GNU 4.9 or newer.
+  * Intel 2014 or newer.
+  * Clang 3.4 or newer.
+* [Python 3](https://www.python.org/)
+* [CMake](https://cmake.org/) 2.8.10 or newer.
+* [Boost](http://www.boost.org/) 1.57.0 or newer.
+* [pytest](https://docs.pytest.org/en/latest/getting-started.html)
+* [pybind 2.2+](https://github.com/pybind/pybind11)
+* [Blaze](https://bitbucket.org/blaze-lib/blaze)
+* A BLAS and LAPACK library: CLAPACK/OpenBLAS, Intel MKL, ATLAS, etceteras.
+* [HPX](https://github.com/STEllAR-GROUP/hpx)
 
-## Build and Install Dependencies
-
-### Linux Packages
-
-With apt-get package manager:
+# Linux
+## Ubuntu (Tested on 16.04)
+### Dependencies
+Before installing other dependencies please make sure the following packages are installed:
 
 ```sh
 sudo apt-get install wget python3 python3-dev python3-pip libblas-dev liblapack-dev
 pip3 install pytest
 ```
 
-### HPX
-Instructions for building HPX is available in [HPX documentation](https://stellar-group.github.io/hpx/docs/html/hpx/manual/build_system/building_hpx/build_recipes.html#hpx.manual.build_system.building_hpx.build_recipes.unix_installation)
+#### HPX
+If interested, you can find more details in [HPX Build Recipes](https://stellar-group.github.io/hpx/docs/html/hpx/manual/build_system/building_hpx/build_recipes.html).
 
-### Blaze
+> Note:  if you are installing Phylanx with its python frontend, please avoid using jemalloc.
 
 ```sh
-git clone --depth 1  https://bitbucket.org/blaze-lib/blaze.git
-cd blaze
+git clone --depth 1 https://github.com/STEllAR-GROUP/hpx.git
+cd hpx
 mkdir build && cd build
-cmake -DBLAZE_SMP_THREADS=C++11 -DCMAKE_INSTALL_PREFIX=${path_to_install_directory} ..
-make install
-```
-
-### pybind11
-
-```sh
-git clone https://github.com/pybind/pybind11.git pybind11-src
-cd pybind11-src
-mkdir build && cd build
-cmake -Dpybind11_TEST=OFF -DCMAKE_INSTALL_PREFIX=${path_to_pybind11} ..
-make install
-```
-
-## Build and Install Phylanx
-### 1. Obtain the Phylanx source code
-
-```sh
-git clone https://github.com/STEllAR-GROUP/phylanx.git # To clone the entire repository
-wget https://github.com/STEllAR-GROUP/phylanx/archive/master.zip # To download current master
-```
-### 2. Create a build directory
-
-```sh
-cd phylanx
-mkdir build
-cd build
-```
-
-### 3. Invoke CMake from your build directory
-
-```sh
-cmake -DCMAKE_BUILD_TYPE=${build_type}                            \
-      -DCMAKE_INSTALL_PREFIX=${path_to_phylanx_install_directory} \
-      -DHPX_DIR:PATH=${path_to_hpx}/lib/cmake/HPX                 \
-      -Dblaze_DIR=${path_to_blaze-config.cmake}                   \
-      -Dpybind11_DIR=${path_to_pybind11}/share/cmake/pybind11/    \
-      ${path_to_phylanx_source} 
-```
-
-> #### Note:
-> If running on Rostam first load the following modules:
->
-> ```sh
-> module load gcc/7.2.0 cmake/3.9.0
-> ```
-> 
-> The path to Pybind11 is:
-> 
-> ```
-> -Dpybind11_DIR=/opt/mn/pybind11/2.2.0/share/cmake/pybind11/ 
-> ```
-
-### 4. Build & Install Phylanx
-
-```sh
+cmake -DCMAKE_BUILD_TYPE={Release,Debug} \
+      -DCMAKE_INSTALL_PREFIX=/hpx/install/path \
+      -DHPX_WITH_MALLOC=tcmalloc \
+      -DTCMALLOC_ROOT=/path/to/gperftools \
+      [-DHPX_WITH_DEPRECATION_WARNINGS=Off -DHPX_WITH_EXAMPLES=Off] ..
 make
 make install
 ```
 
-### 5. Run tests
-
+#### Blaze
 ```sh
-make tests
+git clone --depth 1 https://bitbucket.org/blaze-lib/blaze.git
+cd blaze
+mkdir build && cd build
+cmake -DCMAKE_BUILD_TYPE={Release,Debug} -DCMAKE_INSTALL_PREFIX=/blaze/install/path -DBLAZE_SMP_THREADS=HPX -DHPX_DIR=/path/to/hpx ..
+make install
+```
+
+#### pybind11
+```sh
+git clone --depth 1 https://github.com/pybind/pybind11.git
+cd pybind11
+mkdir build && cd build
+cmake -DCMAKE_BUILD_TYPE={Release,Debug} -DCMAKE_INSTALL_PREFIX=/pybind11/install_path/ ..
+make install
+```
+
+### Phylanx
+```sh
+git clone --depth 1 https://github.com/STEllAR-GROUP/phylanx.git
+cd phylanx
+mkdir build && cd build
+cmake -DCMAKE_BUILD_TYPE={Release,Debug} -DCMAKE_INSTALL_PREFIX=/phylanx/install/path/ -DHPX_DIR=/hpx/install/path/lib/cmake/HPX/ -Dblaze_DIR=/blaze/install/path/share/blaze/cmake/ -Dpybind11_DIR=/pybind11/install/path/share/cmake/pybind11/ ..
+make
+make install
 ```
 
 # Windows
