@@ -1,7 +1,7 @@
 # Prerequisites
-* C++ Compiler (C++ 14-compatible)
-  * GNU 4.9 or newer.
-  * Intel 2014 or newer.
+* C++ Compiler (C++14-compatible)
+  * GCC 4.9 or newer.
+  * Intel Compiler 2014 or newer.
   * Clang 3.4 or newer.
 * [Python 3](https://www.python.org/)
 * [CMake](https://cmake.org/) 2.8.10 or newer.
@@ -9,7 +9,7 @@
 * [pytest](https://docs.pytest.org/en/latest/getting-started.html)
 * [pybind 2.2+](https://github.com/pybind/pybind11)
 * [Blaze](https://bitbucket.org/blaze-lib/blaze)
-* A BLAS and LAPACK library: CLAPACK/OpenBLAS, Intel MKL, ATLAS, etceteras.
+* BLAS and LAPACK: CLAPACK/OpenBLAS, Intel MKL, ATLAS, etc
 * [HPX](https://github.com/STEllAR-GROUP/hpx)
 
 # Linux
@@ -23,9 +23,9 @@ pip3 install pytest
 ```
 
 #### HPX
-If interested, you can find more details in [HPX Build Recipes](https://stellar-group.github.io/hpx/docs/html/hpx/manual/build_system/building_hpx/build_recipes.html).
+You can find more details in [HPX Build Recipes](https://stellar-group.github.io/hpx/docs/html/hpx/manual/build_system/building_hpx/build_recipes.html).
 
-> Note:  if you are installing Phylanx with its python frontend, please avoid using jemalloc.
+> Note: Avoid using jemalloc If you are installing Phylanx with its Python frontend.
 
 ```sh
 git clone --depth 1 https://github.com/STEllAR-GROUP/hpx.git
@@ -42,7 +42,7 @@ make install
 
 #### Blaze
 ```sh
-git clone --depth 1 https://bitbucket.org/blaze-lib/blaze.git
+git clone --depth=1 https://bitbucket.org/blaze-lib/blaze.git
 cd blaze
 mkdir build && cd build
 cmake -DCMAKE_BUILD_TYPE={Release,Debug} -DCMAKE_INSTALL_PREFIX=/blaze/install/path -DBLAZE_SMP_THREADS=HPX -DHPX_DIR=/path/to/hpx ..
@@ -51,7 +51,7 @@ make install
 
 #### pybind11
 ```sh
-git clone --depth 1 https://github.com/pybind/pybind11.git
+git clone --depth=1 https://github.com/pybind/pybind11.git
 cd pybind11
 mkdir build && cd build
 cmake -DCMAKE_BUILD_TYPE={Release,Debug} -DCMAKE_INSTALL_PREFIX=/pybind11/install_path/ ..
@@ -60,7 +60,7 @@ make install
 
 ### Phylanx
 ```sh
-git clone --depth 1 https://github.com/STEllAR-GROUP/phylanx.git
+git clone --depth=1 https://github.com/STEllAR-GROUP/phylanx.git
 cd phylanx
 mkdir build && cd build
 cmake -DCMAKE_BUILD_TYPE={Release,Debug} -DCMAKE_INSTALL_PREFIX=/phylanx/install/path/ -DHPX_DIR=/hpx/install/path/lib/cmake/HPX/ -Dblaze_DIR=/blaze/install/path/share/blaze/cmake/ -Dpybind11_DIR=/pybind11/install/path/share/cmake/pybind11/ ..
@@ -78,11 +78,11 @@ e.g.
 vcpkg install boost:x64-windows
 vcpkg install hwloc:x64-windows
 vcpkg install pybind11:x64-windows
-vcpkg install blaze:x64-windows --head
 vcpkg install clapack:x64-windows
+vcpkg install blaze:x64-windows --head
 ```
 
-> Note: If you want to use a different BLAS library instead of OpenBLAS please consult CMake documentation https://github.com/Kitware/CMake/blob/master/Modules/FindBLAS.cmake and elsewhere
+> Note: If you want to use a different BLAS library instead of OpenBLAS consult CMake documentation <https://github.com/Kitware/CMake/blob/master/Modules/FindBLAS.cmake> and elsewhere
 
 3. Build HPX according to instructions from [HPX documentation](https://stellar-group.github.io/hpx/docs/html/hpx/manual/build_system/building_hpx/build_recipes.html#hpx.manual.build_system.building_hpx.build_recipes.windows_installation)
 4. Build Phylanx
