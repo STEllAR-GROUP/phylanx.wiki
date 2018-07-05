@@ -14,7 +14,7 @@ This is equivalent to concatenation along the second axis, except for 1-D arrays
 ### Example(s)
 #### Case: hstack()
 ```scheme
-shape(v))
+shape(v)
 ```
 ```
 []
