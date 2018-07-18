@@ -1,10 +1,10 @@
-> Note: This article only covers the compiling and running Phylanx on Rostam. To know more about Rostam's Hardware, available libraries or Slurm workload manager please refer to HPX [wiki](https://github.com/STEllAR-GROUP/hpx/wiki/Running-HPX-on-Rostam)
+> Note: This article only covers the compiling and running Phylanx on Rostam. To know more about Rostam's hardware, available libraries or Slurm workload manager please refer to HPX [wiki](https://github.com/STEllAR-GROUP/hpx/wiki/Running-HPX-on-Rostam)
 
 ## Libraries:
 To build Phylanx you need following libraries which all are available on Rostam. Rostam uses module system to configure the environment for libraries. The modules on Rostam are written in way that loading the module is enough for cmake to find the library. By using the module you don't need to set cmake flag for the libraries.
 
 ### HPX:
-There is a set pre-compiled HPX available on Rostam. These builds are updated weekly. Following cmake flags are used to compile HPX. If you need additional flags please bring it up and wait for it happen or compile your own hpx using [This](https://github.com/STEllAR-GROUP/hpx/wiki/Running-HPX-on-Rostam)
+There is a set of  pre-compiled HPX available on Rostam. These builds are updated weekly. Following cmake flags are used to compile HPX. If you need additional flags please bring it up and wait for it happen or compile your own hpx using [This](https://github.com/STEllAR-GROUP/hpx/wiki/Running-HPX-on-Rostam)
 ```sh
 -DHPX_WITH_THREAD_IDLE_RATES=ON
 -DHPX_WITH_THREAD_LOCAL_STORAGE=ON
@@ -30,6 +30,7 @@ Currently Loaded Modulefiles:
   1) binutils/2.30                   5) papi/5.6.0
   2) gcc/8.1.0                       6) gperftools/2.7
   3) boost/1.67.0-gcc8.1.0-release   7) hpx/master-gcc-release
+  4) mpi/mpich-3.2-x86_64
 
 
 $ hello_world --hpx:version
