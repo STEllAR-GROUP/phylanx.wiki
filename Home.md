@@ -3,6 +3,7 @@ Welcome to the Phylanx!
 Phylanx is A Distributed C++ Array Processing Toolkit.
 
 * [[Build Instructions]]
+* [[Building Phylanx on Rostam]]
 * [[Phylanx Project References]]
 * [[Research Ideas]]
 * [[Jupyter Notebook]]
