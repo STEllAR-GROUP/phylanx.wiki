@@ -58,6 +58,8 @@
     * [cross](cross-Primitive)
     * [power](power-Primitive)
     * [sqrt](sqrt-Primitive)
+    * [sin](sin-Primitive)
+    * [cos](cos-Primitive)
     * [log10](log10-Primitive)
     * [log](log-Primitive)
     * [argmax](argmax-Primitive)
