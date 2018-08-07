@@ -58,6 +58,8 @@
     * [cross](cross-Primitive)
     * [power](power-Primitive)
     * [sqrt](sqrt-Primitive)
+    * [log10](log10-Primitive)
+    * [log](log-Primitive)
     * [argmax](argmax-Primitive)
     * [argmin](argmin-Primitive)
     * [sum](sum-Primitive)
@@ -68,4 +70,3 @@
     * [file_read_csv](file_read_csv-Primitive)
     * [file_write](file_write-Primitive)
     * [file_write_csv](file_write_csv-Primitive)
-    * [file_write_hdf5](file_write_hdf5-Primitive)
