@@ -68,3 +68,4 @@
     * [file_read_csv](file_read_csv-Primitive)
     * [file_write](file_write-Primitive)
     * [file_write_csv](file_write_csv-Primitive)
+    * [file_write_hdf5](file_write_hdf5-Primitive)
