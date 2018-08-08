@@ -65,7 +65,10 @@
     * [argmax](argmax-Primitive)
     * [argmin](argmin-Primitive)
     * [sum](sum-Primitive)
-    * [Generic Operations](Generic-Primitive)
+    * [floor](floor-Primitive)
+    * [ceil](ceil-Primitive)
+    * [erf](erf-Primitive)
+    * [erfc](erfc-Primitive)
 
 * File I/O
     * [file_read](file_read-Primitive)
