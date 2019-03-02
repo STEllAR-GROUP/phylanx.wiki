@@ -1,0 +1,9 @@
+## Phylanx Crashes Python
+
+Issue: When phylanx annotated code runs, Python crashes with an error about tcmalloc or a freed pointer. What should I do?
+
+Answer: Try prefacing your python command with LD_PRELOAD referencing tcmalloc. As an example, let's say you installed tcmalloc system-wide into `/usr/lib/libtcmalloc.so`. Try the following command: `LD_PRELOAD=/usr/lib/libtcmalloc.so python <phylanx annotated python script>`
+
+## Phylanx can't find a primitive
+
+Issue: When Phylanx executes, it crashes with an error on a primitive it should be able to find. Update `LD_LIBRARY_PATH` to point to both the system-wide (or local) installation of STE||AR-HPX and Phylanx. Look at your `/usr/lib` and `/usr/lib64` there should be a directory for `phylanx` and `hpx`. Update the `LD_LIBRARY_PATH` to point to the proper lib directory and lib subdirectory for hpx and phylanx (example `export LD_LIBRARY_PATH=/usr/lib:/usr/lib/phylanx:/usr/lib/hpx:$LD_LIBRARY_PATH`).
