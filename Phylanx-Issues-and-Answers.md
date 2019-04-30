@@ -9,4 +9,6 @@ Answer: Try prefacing your python command with LD_PRELOAD referencing tcmalloc. 
 Issue: When Phylanx executes, it crashes with an error on a primitive it should be able to find. Update `LD_LIBRARY_PATH` to point to both the system-wide (or local) installation of STE||AR-HPX and Phylanx. Look at your `/usr/lib` and `/usr/lib64` there should be a directory for `phylanx` and `hpx`. Update the `LD_LIBRARY_PATH` to point to the proper lib directory and lib subdirectory for hpx and phylanx (example `export LD_LIBRARY_PATH=/usr/lib:/usr/lib/phylanx:/usr/lib/hpx:$LD_LIBRARY_PATH`).
 
 ## Phylanx seminar questions:
-1. 
+1. Where are the calculations happening in Blaze?
+2. When are we allocating memory? How do we know when we are?
+3. How do we write a view?
