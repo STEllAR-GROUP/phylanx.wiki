@@ -10,5 +10,17 @@ Issue: When Phylanx executes, it crashes with an error on a primitive it should 
 
 ## Phylanx seminar questions:
 1. Where are the calculations happening in Blaze?
-2. When are we allocating memory? How do we know when we are?
+2. When are we allocating memory? How do we know when we are? Having
+
+```c++
+    blaze::DynamicTensor<T> result(2,3,4);
+    for (std::size_t i = 0; i != 3; ++i)
+    {
+        auto slice = blaze::rowslice(result, i);
+        // some use of slice
+    }
+```
+why slice does not allocate memory?
+
 3. How do we write a view?
+4. Where to introduce the available ReturnTypes? 
