@@ -1,4 +1,4 @@
-# Prerequisites
+# Dependencies
 * C++ Compiler (C++14-compatible)
   * GCC 4.9 or newer.
   * Intel Compiler 2014 or newer.
