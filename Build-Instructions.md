@@ -9,6 +9,7 @@
 * [pytest](https://docs.pytest.org/en/latest/getting-started.html)
 * [pybind 2.2+](https://github.com/pybind/pybind11)
 * [Blaze](https://bitbucket.org/blaze-lib/blaze)
+* [Blaze Tensor](https://github.com/STEllAR-GROUP/blaze_tensor)
 * BLAS and LAPACK: CLAPACK/OpenBLAS, Intel MKL, ATLAS, etc
 * [HPX](https://github.com/STEllAR-GROUP/hpx)
 
