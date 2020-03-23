@@ -12,3 +12,12 @@ to build, run the following inside the container:
 > export BUILD_TYPE=${BUILD_TYPE}
 > build.sh install
 ```
+
+By default, build.sh will install phylanx into `~/phylanx`.
+
+If you wish to make sure cmake is run or re-run, add `config` to the build.sh args.
+```
+> build.sh config install
+```
+
+Any args other than `config` will be passed to make, so you can run `build.sh install tests` etc.
