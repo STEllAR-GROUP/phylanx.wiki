@@ -9,7 +9,7 @@ If you develop on Rostam, you can use Singularity:
 to build, run the following inside the container:
 
 ```sh
-> export BUILD_TYPE=${BUILD_TYPE}
+> export BUILD_TYPE=Debug
 > build.sh install
 ```
 
