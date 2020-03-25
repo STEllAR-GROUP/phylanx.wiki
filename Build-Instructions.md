@@ -56,6 +56,7 @@ git clone --depth=1 https://github.com/STEllAR-GROUP/blaze_tensor.git
 cd blaze_tensor
 mkdir build && cd build
 cmake -DCMAKE_BUILD_TYPE={Release,Debug} -DCMAKE_INSTALL_PREFIX=/blaze/install/path -DBLAZE_DIR=/path/to/blaze -DBLAZE_SMP_THREADS=HPX -DHPX_DIR=/path/to/hpx ..
+make
 make install
 ```
 
