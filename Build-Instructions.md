@@ -91,11 +91,43 @@ vcpkg install pybind11:x64-windows
 vcpkg install clapack:x64-windows
 vcpkg install blaze:x64-windows --head
 ```
-
 > Note: If you want to use a different BLAS library instead of OpenBLAS consult CMake documentation <https://github.com/Kitware/CMake/blob/master/Modules/FindBLAS.cmake> and elsewhere
 
 3. Build HPX according to instructions from [HPX documentation](https://stellar-group.github.io/hpx/docs/html/hpx/manual/build_system/building_hpx/build_recipes.html#hpx.manual.build_system.building_hpx.build_recipes.windows_installation)
-4. Build Phylanx
+
+4. Install BlazeTensor
+
+First, create two files in the location you want to install BlazeTensor, e.g. C:/Repos/, called "blaze_tensor.bat" and "blaze_tensor.cmake". The .bat file will contain the following 
+	
+```
+    cd blaze_tensor 
+    rd /s /q cmake-build-debug 
+    git pull 
+    cmake -C ../blaze_tensor.cmake -H. -Bcmake-build-debug -G"Visual Studio 16 2019" -A"x64" 
+    pause 
+    cmake  --build cmake-build-debug 
+    pause
+```
+
+Then the .cmake file will contain
+	
+```
+set(CMAKE_BUILD_TYPE Debug CACHE STRING "")
+set(CMAKE_TOOLCHAIN_FILE "C:/Repos/vcpkg/scripts/buildsystems/vcpkg.cmake" CACHE FILEPATH "") 
+set(HPX_DIR "C:/Repos/hpx/cmake-build-debug/lib/cmake/HPX" CACHE PATH "")
+```
+> Note: You may need to change the file path of the toolchain file to the location of vcpkg.cmake
+
+Open a PowerShell window at the location you installed BlazeTensor and enter
+	
+```
+git clone https://github.com/STEllAR-GROUP/blaze_tensor.git
+```
+
+Now run the "blaze_tensor.bat" file by double-clicking it.
+
+
+5. Build Phylanx
     * Set `CMAKE_TOOLCHAIN_FILE` to the location of the Vcpkg CMake script
         * e.g. If Vcpkg was set up in `C:/local/vcpkg` then the script file may be located in `C:/local/vcpkg/scripts/buildsystems/vcpkg.cmake`
     * Set `HPX_DIR` to the location of your HPX build
