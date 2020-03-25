@@ -112,7 +112,7 @@ git pull
 cmake -C ../blaze_tensor.cmake -H. -Bcmake-build-debug -G"Visual Studio 16 2019" -A"x64" 
 cmake  --build cmake-build-debug 
 ```
-> Note: Ensure that the line starting with "cmake -C" is modified to match your visual of Windows and Visual Studio. 
+> Note: Ensure that the line starting with "cmake -C" is modified to match your version of Windows and Visual Studio. 
 
 Then the .cmake file will contain
 	
