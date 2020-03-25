@@ -79,7 +79,7 @@ make
 make install
 ```
 ### Circle ci
-You can find more details in [config.yml](https://github.com/STEllAR-GROUP/phylanx/blob/master/.circleci/config.yml).
+You can find more details in [circleci config](https://github.com/STEllAR-GROUP/phylanx/blob/master/.circleci/config.yml).
 # Windows
 
 1. Install [Vcpkg](https://github.com/Microsoft/vcpkg)
