@@ -94,7 +94,7 @@ vcpkg install blaze:x64-windows --head
 ```
 > Note: If you want to use a different BLAS library instead of OpenBLAS consult CMake documentation <https://github.com/Kitware/CMake/blob/master/Modules/FindBLAS.cmake> and elsewhere
 
-3. Build HPX according to instructions from [HPX documentation](https://stellar-group.github.io/hpx/docs/html/hpx/manual/build_system/building_hpx/build_recipes.html#hpx.manual.build_system.building_hpx.build_recipes.windows_installation)
+3. Build HPX according to instructions from [HPX documentation](https://stellar-group.github.io/hpx/docs/sphinx/latest/html/manual/building_hpx.html)
 
 4. Install BlazeTensor
 
