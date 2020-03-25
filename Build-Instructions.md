@@ -97,7 +97,7 @@ vcpkg install blaze:x64-windows --head
 
 4. Install BlazeTensor
 
-Open a PowerShell window at the location you want to install BlazeTensor, e.g. C:/Repos/, and enter
+Open a PowerShell window at the location you want to install BlazeTensor, e.g. `C:/Repos/`, and enter
 	
 ```
 git clone https://github.com/STEllAR-GROUP/blaze_tensor.git
@@ -112,7 +112,7 @@ git pull
 cmake -C ../blaze_tensor.cmake -H. -Bcmake-build-debug -G"Visual Studio 16 2019" -A"x64" 
 cmake  --build cmake-build-debug 
 ```
-> Note: Ensure that the line starting with "cmake -C" is modified to match your version of Windows and Visual Studio. 
+> Note: Ensure that the line starting with "cmake -C" is modified to match your version of Windows and Visual Studio. Also, you may choose to omit the line beginning with "rd" as this removes any previous build of BlazeTensor if it exists. 
 
 Then the .cmake file will contain
 	
