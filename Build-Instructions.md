@@ -116,7 +116,7 @@ set(CMAKE_BUILD_TYPE Debug CACHE STRING "")
 set(CMAKE_TOOLCHAIN_FILE "C:/Repos/vcpkg/scripts/buildsystems/vcpkg.cmake" CACHE FILEPATH "") 
 set(HPX_DIR "C:/Repos/hpx/cmake-build-debug/lib/cmake/HPX" CACHE PATH "")
 ```
-> Note: You may need to change the file path of the toolchain file to the location of vcpkg.cmake
+> Note: You may need to change the file path of the toolchain file to the location of vcpkg.cmake and change the HPX_DIR to the file path of "HPXConfig.cmake"
 
 Open a PowerShell window at the location you installed BlazeTensor and enter
 	
