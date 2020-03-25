@@ -97,17 +97,22 @@ vcpkg install blaze:x64-windows --head
 
 4. Install BlazeTensor
 
-First, create two files in the location you want to install BlazeTensor, e.g. C:/Repos/, called "blaze_tensor.bat" and "blaze_tensor.cmake". The .bat file will contain the following 
+Open a PowerShell window at the location you want to install BlazeTensor, e.g. C:/Repos/, and enter
 	
 ```
-    cd blaze_tensor 
-    rd /s /q cmake-build-debug 
-    git pull 
-    cmake -C ../blaze_tensor.cmake -H. -Bcmake-build-debug -G"Visual Studio 16 2019" -A"x64" 
-    pause 
-    cmake  --build cmake-build-debug 
-    pause
+git clone https://github.com/STEllAR-GROUP/blaze_tensor.git
 ```
+
+Create two files in the location you will install BlazeTensor called "blaze_tensor.bat" and "blaze_tensor.cmake". The .bat file will contain the following 
+	
+```
+cd blaze_tensor 
+rd /s /q cmake-build-debug 
+git pull 
+cmake -C ../blaze_tensor.cmake -H. -Bcmake-build-debug -G"Visual Studio 16 2019" -A"x64" 
+cmake  --build cmake-build-debug 
+```
+> Note: Ensure that the line starting with "cmake -C" is modified to match your visual of Windows and Visual Studio. 
 
 Then the .cmake file will contain
 	
@@ -116,13 +121,7 @@ set(CMAKE_BUILD_TYPE Debug CACHE STRING "")
 set(CMAKE_TOOLCHAIN_FILE "C:/Repos/vcpkg/scripts/buildsystems/vcpkg.cmake" CACHE FILEPATH "") 
 set(HPX_DIR "C:/Repos/hpx/cmake-build-debug/lib/cmake/HPX" CACHE PATH "")
 ```
-> Note: You may need to change the file path of the toolchain file to the location of vcpkg.cmake and change the HPX_DIR to the file path of "HPXConfig.cmake"
-
-Open a PowerShell window at the location you installed BlazeTensor and enter
-	
-```
-git clone https://github.com/STEllAR-GROUP/blaze_tensor.git
-```
+> Note: You may need to change the file path of the toolchain file to the location of vcpkg.cmake and change the HPX_DIR to the file path of HPXConfig.cmake
 
 Now run the "blaze_tensor.bat" file by double-clicking it.
 
