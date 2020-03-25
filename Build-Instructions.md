@@ -24,7 +24,7 @@ pip3 install pytest
 ```
 
 #### HPX
-You can find more details in [HPX Build Recipes](https://stellar-group.github.io/hpx/docs/html/hpx/manual/build_system/building_hpx/build_recipes.html).
+You can find more details in [HPX Build Recipes](https://stellar-group.github.io/hpx/docs/sphinx/latest/html/manual/building_hpx.html#building-hpx).
 
 > Note: Avoid using jemalloc If you are installing Phylanx with its Python frontend.
 
