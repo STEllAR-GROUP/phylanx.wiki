@@ -21,6 +21,7 @@ services:
 ```
 If you now run the `docker-compose up -d` command, it will start a docker instance on your machine. If you type `docker exec -it devenv bash` you will get a bash shell inside the container and you can run `build.sh` as described below.
 
+## On Rostam
 If you develop on Rostam, you can use Singularity:
 
 ```sh
