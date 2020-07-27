@@ -5,7 +5,15 @@ The latest working Phylanx is available on [dockerhub]
 * **stevenrbrandt/phylanx.test:working** - BUILD_TYPE=Debug, Phylanx is built. Set `export PYTHONUSERBASE=/usr/local/userbase` to use. On rostam `singularity exec ~sbrandt/phylanx-test.simg`
 * **stevenrbrandt/phylanx.rel.test:working**- BUILD_TYPE=Release, Phylanx is built. Set `export PYTHONUSERBASE=/usr/local/userbase` to use. On rostam `singularity exec ~sbrandt/phylanx-test.rel.simg`
 
-Test images are so named because the phylanx test suite has been run against the codebase.
+**Note**: It may be convenient to add code like this to your .bashrc if you want PYTHONUSERBASE to be automatically set:
+```sh
+if [ "$SINGULARITY_CONTAINER" = "/home/sbrandt/phlanx.re..test:working" ]
+then
+    PYTHONUSERBASE=/usr/local/userbase
+fi
+```
+
+**Note**: Test images are so named because the phylanx test suite has been run against the codebase.
 
 To use one of the above images on your desktop (e.g. stevenrbrandt/phylanx.devenv:working), you can install `docker` and `docker-compose` then create a file named docker-compose with the following contents:
 
