@@ -1,6 +1,13 @@
-The latest working Phylanx is available on [dockerhub](https://hub.docker.com/layers/stevenrbrandt/phylanx.devenv/working/images/sha256-c722f6de9ae90d673177e2d0bff10f84248e5a81bc9cb819e4bc180aa64a36b6?context=explore).
+The latest working Phylanx is available on [dockerhub]
 
-To use it on your desktop, you can install `docker` and `docker-compose` then create a file named docker-compose with the following contents:
+* **stevenrbrandt/phylanx.devenv:working** - BUILD_TYPE=Debug, Phylanx is not built, but HPX, blaze, etc. is built. On rostam `singularity exec ~sbrandt/phylanx-devenv.simg bash`
+* **stevenrbrandt/phylanx.rel.devenv:working** - BUILD_TYPE=Release, Phylanx is not built, but HPX, blaze, etc. is built. On rostam `singularity exec ~sbrandt/phylanx-devenv.rel.simg bash`
+* **stevenrbrandt/phylanx.test:working** - BUILD_TYPE=Debug, Phylanx is built. Set `export PYTHONUSERBASE=/usr/local/userbase` to use. On rostam `singularity exec ~sbrandt/phylanx-test.simg`
+* **stevenrbrandt/phylanx.rel.test:working**- BUILD_TYPE=Release, Phylanx is built. Set `export PYTHONUSERBASE=/usr/local/userbase` to use. On rostam `singularity exec ~sbrandt/phylanx-test.rel.simg`
+
+Test images are so named because the phylanx test suite has been run against the codebase.
+
+To use one of the above images on your desktop (e.g. stevenrbrandt/phylanx.devenv:working), you can install `docker` and `docker-compose` then create a file named docker-compose with the following contents:
 
 ```
 version: '2'
@@ -22,7 +29,7 @@ services:
 If you now run the `docker-compose up -d` command, it will start a docker instance on your machine. If you type `docker exec -it devenv bash` you will get a bash shell inside the container and you can run `build.sh` as described below.
 
 ## On Rostam
-If you develop on Rostam, you can use Singularity:
+If you develop on Rostam, you can use Singularity as follows:
 
 ```sh
 > singularity exec ~sbrandt/images/phylanx-devenv.simg bash
