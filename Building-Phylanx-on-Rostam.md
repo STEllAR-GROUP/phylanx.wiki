@@ -1,28 +1,28 @@
-> Note: This article only covers the compiling and running Phylanx on Rostam. To know more about Rostam's hardware, available libraries or Slurm workload manager please refer to HPX [wiki](https://github.com/STEllAR-GROUP/hpx/wiki/Running-HPX-on-Rostam)
+> **Note**: This article only covers the compiling and running of Phylanx on Rostam. To know more about Rostam's hardware, available libraries, or Slurm workload manager, please refer to [Rostam wiki](https://wiki.rostam.cct.lsu.edu/).
 
-## Libraries:
-To build Phylanx you need following libraries which all are available on Rostam. Rostam uses module system to configure the environment for libraries. The modules on Rostam are written in way that loading the module is enough for cmake to find the library. By using the module you don't need to set cmake flag for the libraries.
+## Libraries
+To build Phylanx, you need the following libraries, which all are available on Rostam. Rostam uses a module system to configure the environment for libraries. Rostam modules are written so that loading the module is enough for CMake to find the library. By using the module, you don't need to set CMake flags for the libraries.
 
-### HPX:
-There is a set of  pre-compiled HPX available on Rostam. These builds are updated weekly. Following cmake flags are used to compile HPX. If you need additional flags please bring it up and wait for it happen or compile your own hpx using [This](https://github.com/STEllAR-GROUP/hpx/wiki/Running-HPX-on-Rostam)
-```sh
--DHPX_WITH_THREAD_IDLE_RATES=ON
--DHPX_WITH_THREAD_LOCAL_STORAGE=ON
--DHPX_WITH_PARCELPORT_MPI=ON
--DHPX_WITH_PAPI=On
-```
+### HPX
+There is a set of pre-compiled HPX available on Rostam. These builds are updated weekly. The following CMake flags are used to compile HPX.
+
+* `HPX_WITH_THREAD_IDLE_RATES=ON`
+* `HPX_WITH_THREAD_LOCAL_STORAGE=ON`
+* `HPX_WITH_PARCELPORT_MPI=ON`
+* `HPX_WITH_PAPI=ON`
+
 Following builds are available:
 
 Version | Compiler | Mode| Boost | Module | Path
 --- | --- | --- | --- | --- | ---
-master | gcc 8.1.0 | debug | 1.67.0 |`hpx/master-gcc-debug` |`/opt/hpx/master-gcc-debug/`
+master | gcc 10.2.0 | debug | 1.73.0 |`hpx/master-gcc-debug` |`/opt/hpx/master-gcc-debug/`
 master | gcc 8.1.0 | release | 1.67.0 |`hpx/master-gcc-release` |`/opt/hpx/master-gcc-release/`
 master | clang 6.0.0 | debug | 1.67.0 |`hpx/master-clang-debug` |`/opt/hpx/master-clang-debug/`
 master | clang 6.0.0  | release | 1.67.0 |`hpx/master-clang-release` |`/opt/hpx/master-clang-release/`
 
-> Note: HPX modules will load all dependency modules
+> **Note**: Loading an HPX module will load all dependent modules.
 
-#### Exmaple:
+#### Example
 ```sh
 $ module load hpx/master-gcc-release
 $ module list 
@@ -51,85 +51,42 @@ Build:
 ```
 
 ### Python 3
-Python 3.4 is installed on Rostam. Nothing to do here
+Python 3.4 is installed system-wide on Rostam.
 
-### Cmake:
+### CMake
 
 ```sh
-module load cmake/3.10.2
+module load cmake/3.19.5
 ```
 ### pybind11
 
-Following libraries are available:
+The following modules are available:
  
-Version | Module | Path
---- | --- | ---
- 2.2.0 | `pybind11/2.2.0` |`/opt/mn/pybind11/2.2.0`
- 2.2.2 | `pybind11/2.2.2` |`/opt/mn/pybind11/2.2.2`
- 2.2.3 | `pybind11/2.2.3` |`/opt/mn/pybind11/2.2.3`
- master | `pybind11/master` |`/opt/mn/pybind11/master`
+Version | Module
+--- | ---
+ 2.4.3 | `pybind11/2.4.3`
+ 2.5.0 | `pybind11/2.5.0`
+ 2.6.2 | `pybind11/2.6.2`
 
->Note: master's compiled every month.
-
-### Blaze:
-Following libraries are available:
+### Blaze
+The following modules are available:
  
-Version | Module | Path
---- | --- | ---
- 3.3 | `blaze/3.3` |`/opt/mn/blaze/3.3`
- master | `blaze/master` |`/opt/mn/blaze/master`
+Version | Module
+--- | ---
+ 3.7 | `blaze/3.7`
+ 3.8 | `blaze/3.8`
+ master | `blaze/master`
 
->Note: blase is configured with `-DBLAZE_SMP_THREADS=C++11` flag.
+> **Note**: Blaze module above is configured with `-DBLAZE_SMP_THREADS=C++11` flag.
 
->Note: master's compiled every month.
-
-### HighFive:
-Following libraries are available:
- 
-Version | Module | Path
---- | --- | ---
- 1.5 | `highfive/1.5` |`/opt/mn/highfive/1.5`
- master | `highfive/master` |`/opt/mn/highfive/master`
-
->Note: master's compiled every month.
-
-### BLAS and LAPACK: CLAPACK/OpenBLAS
-
-These libraries are installed, nothing to do.
-```
-lapack-3.4.2
-lapack64-3.4.2
-blas-3.4.2
-cuda-cublas-8-0
-cuda-cublas-9-1
-cuda-cublas-9-2
-openblas-0.3.0
-```
-
-
-## Other libraries:
-
-### tcmalloc
-* `2.6.1` - default
-* `gperftools/2.7`
->**Note:**
-> There is a problem with system provided tcmalloc which causes `Attempt to free invalid pointer` error in gcc 7 and 8, to be safe load newer version.
-
-### debugger
-* gdb:
-  * `7.6.1` - default
-  * `gdb/8.1`
-* lldb: since version 6.0.0 llvm/clang is compiled with lldb, you can use lldb by loading clang module
-  * `3.4.2`  - default
-  * `clang/6.0.0`
+> **Note**: The `master` module above is re-compiled from the updated upstream code every month.
 
 ## Example: 
 
 ```sh
+module load hpx/stable-debug cmake/3.19.5 blaze/master pybind11/2.5.0
 git clone https://github.com/STEllAR-GROUP/phylanx.git
-cd phylanx
-mkdir build && cd build
-module load hpx/master-gcc-debug cmake/3.10.2 blaze/master pybind11/master
-cmake ..
-make -j 12
-make -j 12 tests
+cmake -S phylanx -B phylanx/build -DCMAKE_BUILD_TYPE=Debug
+cmake --build phylanx/build --parallel
+cmake -E chdir phylanx/build ctest
+```
