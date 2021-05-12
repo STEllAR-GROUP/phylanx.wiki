@@ -8,5 +8,5 @@ Phylanx is A Distributed C++ Array Processing Toolkit.
 * [[Phylanx Project References]]
 * [[Research Ideas]]
 * [[Jupyter Notebook]]
-* [[Primitives Documentation]]
+* [Phylanx Documentation](https://stellar-group.github.io/phylanx/)
 * [[Phylanx Issues and Answers]]
